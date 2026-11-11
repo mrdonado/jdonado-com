@@ -3,8 +3,10 @@ frontend:
   phases:
     build:
       commands:
-        - echo "dummy-build"
+        # dist/ is committed; this only packages it for the WEB_COMPUTE platform.
+        # See infrastructure/amplify-compute/README.md before deploying.
+        - node scripts/build-amplify-hosting.mjs
   artifacts:
-    baseDirectory: /dist
+    baseDirectory: .amplify-hosting
     files:
       - '**/*'

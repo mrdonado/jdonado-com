@@ -1,5 +1,8 @@
 # Agent-facing homepage negotiation (deployment required)
 
+> The preferred option is now `../amplify-compute/`, which handles both checks within
+> Amplify. Use this alternative only if you put your own CloudFront distribution in front.
+
 Amplify's static `customHttp.yml` and redirect rules cannot select a response body based
 on `Accept`. The site's build provides `/index.md`, but **deploying the site alone does
 not enable negotiation**. Do not set `Vary: Accept` on the homepage until a request-aware

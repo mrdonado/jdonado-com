@@ -3,7 +3,7 @@ import typescriptParser from '@typescript-eslint/parser'
 
 export default [
 	{
-		ignores: ['dist', 'node_modules', '.github', '.changeset']
+		ignores: ['dist', '.amplify-hosting', 'node_modules', '.github', '.changeset']
 	},
 	...astro.configs['flat/recommended'],
 	{

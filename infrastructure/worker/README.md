@@ -1,5 +1,8 @@
 # Optional request-aware proxy for Amplify static hosting
 
+> The preferred option is now `../amplify-compute/`, which handles both checks within
+> Amplify. Use this alternative only if Amplify compute isn't possible.
+
 Amplify-managed CloudFront cannot be configured through `customHttp.yml` to negotiate
 representations or replace a 404 body. `agent-negotiation.mjs` is a **Cloudflare Worker
 module** that can sit in front of an unchanged Amplify static deployment; it is not
