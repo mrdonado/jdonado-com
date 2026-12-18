@@ -1,17 +1,21 @@
 ---
 import { Picture } from 'astro-imagetools/components'
+import type { CollectionEntry } from 'astro:content'
 import FormattedDate from '@/components/FormattedDate'
 import ArrowUp from '@/components/icons/ArrowUp'
 
-let {
-	data: { title = '', name, description, pubDate, heroImage, category = '' },
-	readTime,
-	index,
-	slug
-} = Astro.props
+type Props = {
+	data: CollectionEntry<'blog' | 'app'>['data']
+	readTime: string
+	index: number
+	slug: string
+}
 
-const isPost = title !== ''
-title = isPost ? title : name
+const { data, readTime, index, slug } = Astro.props
+const { description, pubDate, heroImage } = data
+const isPost = 'title' in data
+const title = isPost ? data.title : data.name
+const category = isPost ? data.category : 'Apps'
 const itemUrl = `/${isPost ? 'post' : 'apps'}/${slug}/`
 ---
 
@@ -38,19 +42,11 @@ const itemUrl = `/${isPost ? 'post' : 'apps'}/${slug}/`
 		<div class='z-30 absolute bottom-0 w-full h-20'>
 			<div class='-z-10 absolute bottom-0 glass w-full min-h-full'></div>
 			<div class='flex items-center justify-between gap-x-1 text-white px-6 py-4'>
-				{isPost ? (
-					<>
-						<div class='flex flex-col gap-1 items-center justify-center'>
-							<FormattedDate date={pubDate} />
-							<span class='text-sm'>{readTime}</span>
-						</div>
-						<span class='pb-4'>{category}</span>
-					</>
-				) : (
-					<div class='flex flex-col gap-1 items-center justify-center'>
-						<span class='text-sm line-clamp-2'>{description}</span>
-					</div>
-				)}
+				<div class='flex flex-col gap-1 items-center justify-center'>
+					<FormattedDate date={pubDate} />
+					<span class='text-sm'>{readTime}</span>
+				</div>
+				<span class='pb-4'>{category}</span>
 			</div>
 		</div>
 	</a>
@@ -63,11 +59,9 @@ const itemUrl = `/${isPost ? 'post' : 'apps'}/${slug}/`
 				</a>
 			</div>
 
-			{isPost && (
-				<p class='overflow-hidden line-clamp-3 text-gray-700 dark:text-white mb-2 font-normal md:pr-[15%]'>
-					{description}
-				</p>
-			)}
+			<p class='overflow-hidden line-clamp-3 text-gray-700 dark:text-white mb-2 font-normal md:pr-[15%]'>
+				{description}
+			</p>
 		</div>
 
 		<footer class='flex justify-between items-center'>

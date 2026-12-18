@@ -7,7 +7,9 @@ import { getApps, getPosts } from '@/utils'
 
 const apps = await getApps()
 const projects = await getPosts(undefined, (post) => post.data.category === 'Labs')
-const items = [...apps, ...projects]
+const items = [...projects, ...apps].sort(
+	(a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+)
 ---
 
 <BaseLayout title='Apps & More'>
